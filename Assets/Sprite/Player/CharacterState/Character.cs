@@ -1,3 +1,4 @@
+using System;
 using UnityEngine;
 using UnityEngine.Events;
 
@@ -7,6 +8,7 @@ public class Character : MonoBehaviour
     public float maxHealth;
     public float nowHealth;
     public float chaosLine;
+    private float healthChange;
     [Header("物理属性")]
     public float slashResistance;//斩击抗性
     public float strikeResistance;//打击抗性
@@ -22,30 +24,40 @@ public class Character : MonoBehaviour
     [Header("混乱设置")]
     public float waitTime;
     public bool isChaos=false;
+    private float nowChaosTime;
     private CharacterState characterState;
     private Chaos chaos;
     private Normal normal;
-    [Header("伤害乘区")]
-    public float firstFactor;//第一伤害乘区
-    public float factor1;
+    [Header("暴击倍率")]
+    public float critMultiplier=1.5f;
     [Header("事件设置")]
     public UnityEvent<Character> HealthChange;
     [Header("组件获取")]
     public DotManage dotManage;
+    private DamangShow damageShow;
     private void Awake()
     {
         dotManage = GetComponent<DotManage>();
         nowHealth = maxHealth;
+        healthChange = maxHealth;
         chaos=new Chaos();
         normal = new Normal();
         characterState = normal;
     }
     private void OnEnable()
     {
+        damageShow = new DamangShow();
         HealthChange?.Invoke(this);
+        nowChaosTime = waitTime;
     }
+    private void OnDisable()
+    {
+
+    }
+
     private void Update()
     {
+        HealthChange?.Invoke(this);
         characterState?.LogicUpdate();
         ChaosTime();
         if (dotManage != null)
@@ -53,12 +65,14 @@ public class Character : MonoBehaviour
             dotManage.burns.DotAchive(this);
         }
     }
-    public void TakeDamage(Attack attacker)
+    public void TakeDamage(in DamageRequest req)
     {
-        float damageSum = DamageSum(attacker);
-        if (nowHealth - damageSum > 0)
+        if (req.target!=this) return;
+        if (nowHealth <= 0) return;
+        var r=DamageCalculator.Calculator(req);
+        if (nowHealth - r.total > 0)
         {
-            nowHealth -= damageSum;
+            nowHealth -= r.total;
         }
         else
         {
@@ -66,16 +80,10 @@ public class Character : MonoBehaviour
         }
         EnterChoas();
         HealthChange?.Invoke(this);
+        damageShow.date=r.total;
+        damageShow.character=this;
+        EventBus.Publish(damageShow);
     }
-    public float DamageSum(Attack attack)
-    {
-        // [修复A] 原来读 firstFactor，但乘区只写进 factor1，开局 firstFactor 恒为 0
-        factor1 = 1 + AttributsFactor(attack.sinsAttributs) + AttributsFactor(attack.physicalAttributs);
-        firstFactor = factor1;
-        float damageSum = attack.nowAttackDamage * firstFactor;
-        return damageSum;
-    }
-
     public void EnterChoas()
     {
         if (nowHealth < chaosLine && !isChaos)
@@ -89,12 +97,13 @@ public class Character : MonoBehaviour
     public void ChaosTime()
     {
         if (isChaos) {
-            waitTime-=Time.deltaTime;
-            if (waitTime <= 0)
+            nowChaosTime-=Time.deltaTime;
+            if (nowChaosTime <= 0)
             {
                 characterState?.Exit();
                 characterState=normal;
                 characterState?.Enter(this);
+                nowChaosTime = waitTime;
                 return;
             }
         }
@@ -108,14 +117,16 @@ public class Character : MonoBehaviour
             Attributs.strike=> strikeResistance,
             Attributs.spike=> spikeResistance,
             Attributs.fury=> furyResistance,
-            Attributs.Gluttony=> GluttonyResistance,
+            Attributs.gluttony=> GluttonyResistance,
             Attributs.jealousy=> jealousyResistance,
             Attributs.lust=> lustResistance,
             Attributs.arrogance=> arroganceResistance,
             Attributs.sloth=> slothResistance,
-            Attributs.Melancholy=> MelancholyResistance,
+            Attributs.melancholy=> MelancholyResistance,
+            Attributs.normal=>1f,
             _ => 1f
         };
+        if (isChaos) return 1;
         if (num >= 1)
         {
             return num - 1;
@@ -123,11 +134,5 @@ public class Character : MonoBehaviour
         else { 
             return (num-1)/2;
         }
-    }
-    //第一乘区计算
-    public void FirstFactorCalculation(Attack attacker)
-    {
-       factor1 = 1 + AttributsFactor(attacker.sinsAttributs) + AttributsFactor(attacker.physicalAttributs);
-
     }
 }

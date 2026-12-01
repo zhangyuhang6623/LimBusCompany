@@ -2,12 +2,12 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UI;
+using DG.Tweening;
 
 public class BarChang : MonoBehaviour
 {
     public Image green;
     public Image read;
-    public float factor;
     private void Awake()
     {
         read.fillAmount=green.fillAmount;
@@ -16,7 +16,7 @@ public class BarChang : MonoBehaviour
     {
         if (read.fillAmount > green.fillAmount)
         {
-            read.fillAmount-=Time.deltaTime*factor;
+            read.DOFillAmount(green.fillAmount,0.3f).SetEase(Ease.InOutQuad);
         }
         if(read.fillAmount < green.fillAmount)
         {

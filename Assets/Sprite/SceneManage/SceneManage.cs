@@ -37,11 +37,11 @@ public class SceneManage : MonoBehaviour
         isFade= true;
         canvas.blocksRaycasts = true;
         yield return canvas.DOFade(1f, fadeTime)
-           .SetEase(Ease.InOutQuad)
+           .SetEase(Ease.InOutQuad)//设置变换曲线
            .SetUpdate(true)          // 不受 Time.timeScale 影响
            .WaitForCompletion();
         AsyncOperation op = SceneManager.LoadSceneAsync(scene);
-        op.allowSceneActivation = false;
+        op.allowSceneActivation = false;//是否自动加载最后百分之十
         while (op.progress < 0.9f)
         {
             yield return null;

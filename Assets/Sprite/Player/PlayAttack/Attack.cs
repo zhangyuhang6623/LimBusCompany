@@ -3,6 +3,7 @@ using UnityEngine.InputSystem;
 using AttackState;
 using System;
 using System.Collections.Generic;
+using UnityEngine.Serialization;
 
 public class Attack : MonoBehaviour
 {
@@ -12,13 +13,14 @@ public class Attack : MonoBehaviour
     public Attributs sinsAttributs;
     [Header("技能基础攻击力")]
     public float nowAttackDamage;
-    public float AttackDamage1;
-    public float AttackDamage2;
-    public float AttackDamage3;
+    [FormerlySerializedAs("AttackDamage1")]
+    public float attackDamage1;
+    public float attackDamage2;
+    public float attackDamage3;
     [Header("组件")] 
     public DotManage dotManage;
     public Character character;
-    private Dictionary<InputAction, Action<InputAction.CallbackContext>> _action = new();
+    private Dictionary<InputAction, Action<InputAction.CallbackContext>> action = new();
     private void Awake()
     {
         character = GetComponent<Character>();
@@ -26,6 +28,7 @@ public class Attack : MonoBehaviour
     }
     private void OnEnable()
     {
+        fsm = new();
         var player=InputDetection.inputDetection.Player;
         Blnd(player.Attack1,AttackEnum.attack1);
         Blnd(player.Attack2,AttackEnum.attack2);
@@ -34,42 +37,24 @@ public class Attack : MonoBehaviour
     private void Blnd(InputAction action,AttackEnum attack)
     {
         Action<InputAction.CallbackContext> callback = ctx => fsm.AttackChange(attack, this);
-        _action.Add(action, callback);
+        this.action.Add(action, callback);
         action.started += callback;
     }
     private void OnDisable()
     {
         var player = InputDetection.inputDetection.Player;
-        player.Attack1.started -= _action[player.Attack1];
-        player.Attack2.started -= _action[player.Attack2];
-        player.Attack3.started -= _action[player.Attack3];  
-        _action.Clear();
+        player.Attack1.started -= action[player.Attack1];
+        player.Attack2.started -= action[player.Attack2];
+        player.Attack3.started -= action[player.Attack3];  
+        action.Clear();
     }
-   
-
-    private void Update()
+  
+    
+    public float IsCritical()
     {
-        
+        if (character == null||character.dotManage==null) return 1.0f;
+        character.dotManage.breath.DotAchive(character);
+        if (character.dotManage.breath.isBreath) return character.critMultiplier;
+        return 1.0f;
     }
-
-    private void OnTriggerEnter2D(Collider2D collision)
-    {
-        if (collision.gameObject.CompareTag("Other"))
-        {
-            var a = collision.GetComponent<Character>();
-
-            // [修复B] 目标可能没有 Character 或 DotManage，先判空再访问
-            if (a == null) return;
-
-            a.FirstFactorCalculation(this);
-            a.TakeDamage(this);
-
-            if (a.dotManage != null)
-            {
-                a.dotManage.ruptur.DotAchive(a);
-            }
-            dotManage.burns.DotApply(1);
-        }
-    }
-   
 }

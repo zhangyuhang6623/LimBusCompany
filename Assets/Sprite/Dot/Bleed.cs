@@ -14,10 +14,17 @@ public class Bleed : Dot
     }
     public override void DotAchive(Character character)
     {
-        if (character == null) return;
-        character.nowHealth = Mathf.Max(0, character.nowHealth - dotHurt * dotLevel);
-        character.HealthChange?.Invoke(character);
-        character?.EnterChoas();
+        if (character == null||dotLevel ==0) return;
+        var req = new DamageRequest
+        {
+            soucre = character,
+            target = character,
+            damage = dotHurt * dotLevel,
+            physical = Attributs.normal,
+            sins = Attributs.normal,
+            isDot = true,
+        };
+        character.TakeDamage(req);
     }
 
     public override void DotApply(int level)

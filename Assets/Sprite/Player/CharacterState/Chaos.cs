@@ -7,7 +7,6 @@ public class Chaos : CharacterState
     {
         nowState=character;
         nowState.isChaos=true;
-        nowState.firstFactor = 3;
     }
     public override void LogicUpdate()
     {

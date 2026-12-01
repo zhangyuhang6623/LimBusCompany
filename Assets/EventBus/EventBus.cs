@@ -27,7 +27,7 @@ public static class EventBus
     /// <summary>
     /// 取消对莫一个事件的监听
     /// </summary>
-    public static void Unsubscribe<TEvent>(Action<TEvent> action)
+    public static void Unsubscribe<TEvent>(Action<TEvent> action) where TEvent : struct
     {
         Type type = typeof(TEvent);
         if (eventBus.TryGetValue(type, out var list))
@@ -38,7 +38,7 @@ public static class EventBus
     /// <summary>
     /// 广播TEvent，使得监听TEvent的函数执行逻辑
     /// </summary>
-    public static void Publish<TEvent>(TEvent T)
+    public static void Publish<TEvent>(TEvent T) where TEvent : struct
     {
         Type type=typeof(TEvent);
         if(eventBus.TryGetValue(type,out var list))
@@ -58,7 +58,7 @@ public static class EventBus
         }
     }
     //清理所有监听TEvent的监听者
-    public static void Clear<TEvent>()
+    public static void Clear<TEvent>() where TEvent : struct
     {
         Type type=typeof(TEvent);
         eventBus.Remove(type);

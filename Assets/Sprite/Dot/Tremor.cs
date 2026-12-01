@@ -11,8 +11,14 @@ public class Tremor : Dot
     }
     public override void DotAchive(Character character)
     {
-        if (character == null) return;
+        if (character == null||dotLevel ==0) return;
         character.chaosLine=Mathf.Min(character.maxHealth,character.chaosLine+dotLevel);
+        var a = new DamangShow
+        {
+            date=dotLevel,
+            character =character,
+        };
+        EventBus.Publish(a);
         character?.EnterChoas();
     }
     public override void DotApply(int level)

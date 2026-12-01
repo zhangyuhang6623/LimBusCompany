@@ -4,10 +4,26 @@ public enum Attributs//½ÇÉ«¼¼ÄÜÊôĞÔ
     strike,//´ò»÷
     spike,//Í»´Ì
     fury,//±©Å­
-    Gluttony,//±©Ê³
+    gluttony,//±©Ê³
     jealousy,//¼µ¶Ê
     lust,//É«Óû
     arrogance,//°ÁÂı
     sloth,//µ¡¶è
-    Melancholy//ÓÇÓô
+    melancholy,//ÓÇÓô
+    normal
+}
+
+public enum DotKind
+{
+    burns,
+    breath,
+    bleed,
+    rupture,
+    tremor
+}
+
+public enum BuffTarget
+{
+    self,
+    other   
 }

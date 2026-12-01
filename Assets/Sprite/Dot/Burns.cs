@@ -8,19 +8,26 @@ public class Burns : Dot
     public Burns()
     {
         maxDotLenel = 3;
-        dotLevel = 0;
+        dotLevel = 2;
         dotDuration = 10;
         dotHurt = 10;
         dotTimeInterval = 1;
     } 
     public override void DotAchive(Character character)
     {
-        if(character==null)return;
+        if(character==null||dotLevel==0)return;
         if (dotTimeInterval <= 0)
         {
-            character.nowHealth = Mathf.Max(0,character.nowHealth-dotHurt*dotLevel);
-            character.HealthChange?.Invoke(character);
-            character.EnterChoas();
+            var req = new DamageRequest
+            {
+                soucre = character,
+                target = character,
+                damage = dotHurt * dotLevel,
+                physical = Attributs.normal,
+                sins = Attributs.normal,
+                isDot = true,
+            };
+            character.TakeDamage(req);
             dotTimeInterval = 1;
         }
     }
