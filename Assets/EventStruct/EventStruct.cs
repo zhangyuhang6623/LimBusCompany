@@ -1,6 +1,6 @@
 using System.Numerics;
 
-public struct DamangShow
+public struct HurtDisplay
 {
     public float date;
     public Character character;
@@ -20,4 +20,10 @@ public struct DamageReust
     public float total;
     public float factor;
     public float crit;
+}
+public struct DotApplyShow
+{
+    public DotKind dotKind;
+    public int dotIndex;
+    public Character character;
 }

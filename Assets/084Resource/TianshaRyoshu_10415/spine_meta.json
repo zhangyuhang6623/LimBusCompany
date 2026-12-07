@@ -1,0 +1,10 @@
+{
+ "spine_version": "4.0.64",
+ "skins": [
+  "default"
+ ],
+ "animations": [
+  "animation"
+ ],
+ "slots": 19
+}

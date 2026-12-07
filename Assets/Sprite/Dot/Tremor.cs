@@ -13,7 +13,7 @@ public class Tremor : Dot
     {
         if (character == null||dotLevel ==0) return;
         character.chaosLine=Mathf.Min(character.maxHealth,character.chaosLine+dotLevel);
-        var a = new DamangShow
+        var a = new HurtDisplay
         {
             date=dotLevel,
             character =character,

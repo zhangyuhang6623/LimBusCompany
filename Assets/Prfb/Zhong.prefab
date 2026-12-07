@@ -10,8 +10,7 @@ GameObject:
   m_Component:
   - component: {fileID: 2915198900663611061}
   - component: {fileID: 3766178114989147577}
-  - component: {fileID: 6168753813191073079}
-  - component: {fileID: 4877025388602049525}
+  - component: {fileID: 354578621628304002}
   m_Layer: 6
   m_Name: GameObject
   m_TagString: Untagged
@@ -41,7 +40,7 @@ PolygonCollider2D:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 905359162058709660}
-  m_Enabled: 1
+  m_Enabled: 0
   m_Density: 1
   m_Material: {fileID: 0}
   m_IncludeLayers:
@@ -84,24 +83,7 @@ PolygonCollider2D:
       - {x: 24.25653, y: -12.367915}
       - {x: 27.750332, y: -6.813132}
   m_UseDelaunayMesh: 0
---- !u!320 &6168753813191073079
-PlayableDirector:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 905359162058709660}
-  m_Enabled: 1
-  serializedVersion: 3
-  m_PlayableAsset: {fileID: 11400000, guid: c18c1086b6a7c6c4ea43662ec9b3ef7e, type: 2}
-  m_InitialState: 1
-  m_WrapMode: 2
-  m_DirectorUpdateMode: 1
-  m_InitialTime: 0
-  m_SceneBindings: []
-  m_ExposedReferences:
-    m_References: []
---- !u!114 &4877025388602049525
+--- !u!114 &354578621628304002
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -110,9 +92,25 @@ MonoBehaviour:
   m_GameObject: {fileID: 905359162058709660}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: f5e5780ec2416cb4dbbd541455dc3b3e, type: 3}
+  m_Script: {fileID: 11500000, guid: 97c1f725070ac95449a76cd354ebb7b2, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  polygonCollider2D: {fileID: 3766178114989147577}
+  colliderChange:
+    m_PersistentCalls:
+      m_Calls:
+      - m_Target: {fileID: 4821471103786582831}
+        m_TargetAssemblyTypeName: Attack, Assembly-CSharp
+        m_MethodName: PolygonCollider2DChange
+        m_Mode: 0
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!1 &9133664601650403124
 GameObject:
   m_ObjectHideFlags: 0
@@ -131,6 +129,8 @@ GameObject:
   - component: {fileID: 5686426362396929389}
   - component: {fileID: 7238401116039690751}
   - component: {fileID: 6634484359163068225}
+  - component: {fileID: 3913752562174872406}
+  - component: {fileID: 7643860868332957219}
   m_Layer: 6
   m_Name: Zhong
   m_TagString: Player
@@ -323,11 +323,12 @@ MonoBehaviour:
   physicalAttributs: 0
   sinsAttributs: 0
   nowAttackDamage: 0
-  AttackDamage1: 10
-  AttackDamage2: 20
-  AttackDamage3: 0
+  attackDamage1: 10
+  attackDamage2: 0
+  attackDamage3: 0
   dotManage: {fileID: 0}
   character: {fileID: 0}
+  polygonCollider2D: {fileID: 0}
 --- !u!114 &5686426362396929389
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -347,12 +348,12 @@ MonoBehaviour:
   strikeResistance: 0
   spikeResistance: 0
   furyResistance: 0
-  GluttonyResistance: 0
+  gluttonyResistance: 0
   jealousyResistance: 0
   lustResistance: 0
   arroganceResistance: 0
   slothResistance: 0
-  MelancholyResistance: 0
+  melancholyResistance: 0
   waitTime: 10
   isChaos: 0
   critMultiplier: 1.5
@@ -405,3 +406,35 @@ Animator:
   m_AllowConstantClipSamplingOptimization: 1
   m_KeepAnimatorStateOnDisable: 0
   m_WriteDefaultValuesOnDisable: 0
+--- !u!114 &3913752562174872406
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 9133664601650403124}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f5e5780ec2416cb4dbbd541455dc3b3e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  attack: {fileID: 4821471103786582831}
+--- !u!320 &7643860868332957219
+PlayableDirector:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 9133664601650403124}
+  m_Enabled: 1
+  serializedVersion: 3
+  m_PlayableAsset: {fileID: 11400000, guid: 7bc61245b2629d2439f356ed0db916d4, type: 2}
+  m_InitialState: 1
+  m_WrapMode: 2
+  m_DirectorUpdateMode: 1
+  m_InitialTime: 0
+  m_SceneBindings:
+  - key: {fileID: 4246556835475382421, guid: 85b086f3028549447bc34f4876064008, type: 2}
+    value: {fileID: 905359162058709660}
+  m_ExposedReferences:
+    m_References: []

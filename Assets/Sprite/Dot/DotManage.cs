@@ -21,8 +21,7 @@ public class DotManage : MonoBehaviour
     }
     private void OnDisable()
     {
-        // [修复C] 不再置空：Character / InputControl / Attack 会直接访问这些属性，
-        // 置空会在"只禁用组件、不销毁对象"时造成空引用
+        
     }
 
     private void Update()
@@ -36,13 +35,13 @@ public class DotManage : MonoBehaviour
     public void Apply(DotKind kind,int stacks)
     {
         if(stacks <=0)return;
-        switch (kind)
+        switch (kind) // [FIX] 枚举成员统一小写，修复 CS0117
         {
-            case DotKind.Burns:   burns.DotApply(stacks); break;
-            case DotKind.Bleed:   bleed.DotApply(stacks); break;
-            case DotKind.Rupture: ruptur.DotApply(stacks);  break;
-            case DotKind.Tremor:  tremor.DotApply(stacks);  break;
-            case DotKind.Breath:  breath.DotApply(stacks);break;
+            case DotKind.burns:   burns.DotApply(stacks); break;
+            case DotKind.bleed:   bleed.DotApply(stacks); break;
+            case DotKind.rupture: ruptur.DotApply(stacks);  break;
+            case DotKind.tremor:  tremor.DotApply(stacks);  break;
+            case DotKind.breath:  breath.DotApply(stacks);break;
         }
     }
 }

@@ -1,6 +1,3 @@
-using System.Collections;
-using System.Collections.Generic;
-using Unity.VisualScripting;
 using UnityEngine;
 
 public class Burns : Dot
@@ -8,14 +5,14 @@ public class Burns : Dot
     public Burns()
     {
         maxDotLenel = 3;
-        dotLevel = 2;
+        dotLevel = 0;
         dotDuration = 10;
         dotHurt = 10;
         dotTimeInterval = 1;
     } 
     public override void DotAchive(Character character)
     {
-        if(character==null||dotLevel==0)return;
+        if(!character||dotLevel==0)return;
         if (dotTimeInterval <= 0)
         {
             var req = new DamageRequest

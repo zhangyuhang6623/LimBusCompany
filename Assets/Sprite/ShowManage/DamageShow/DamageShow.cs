@@ -1,12 +1,7 @@
 using DG.Tweening;
 using System;
-using System.Collections;
-using System.Collections.Generic;
 using TMPro;
-using Unity.VisualScripting;
 using UnityEngine;
-using UnityEngine.UI;
-using UnityEngine.UIElements;
 public interface IPoolable
 {
     /// <summary>
@@ -29,7 +24,7 @@ public class DamageShow : MonoBehaviour, IPoolable
     public TextMeshPro text;
     private Action returnAction;
     private DG.Tweening.Sequence sep;
-    public void Show(DamangShow health)
+    public void Show(HurtDisplay health)
     {
         transform.position = health .character.transform.position+new Vector3 (
             UnityEngine.Random.Range(-1.3f, 1.3f),
@@ -66,7 +61,7 @@ public class DamageShow : MonoBehaviour, IPoolable
     {
         this.returnAction=returnAction;
     }
-    private float DamageScale(DamangShow health)
+    private float DamageScale(HurtDisplay health)
     {
         float t = Mathf.InverseLerp(10, 1000, health.date); 
         t = Mathf.Pow(t, Mathf.Max(0.01f, 0.5f));                 

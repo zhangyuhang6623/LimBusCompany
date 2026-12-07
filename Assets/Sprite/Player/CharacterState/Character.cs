@@ -1,7 +1,6 @@
-using System;
+
 using UnityEngine;
 using UnityEngine.Events;
-
 public class Character : MonoBehaviour
 {
     [Header("生命属性")]
@@ -15,12 +14,12 @@ public class Character : MonoBehaviour
     public float spikeResistance;//突刺抗性
     [Header("罪孽属性")]
     public float furyResistance;//暴怒抗性
-    public float GluttonyResistance;//暴食抗性
+    public float gluttonyResistance;//暴食抗性
     public float jealousyResistance;//嫉妒抗性
     public float lustResistance;//色欲抗性
     public float arroganceResistance;//傲慢抗性
     public float slothResistance;//怠惰抗性
-    public float MelancholyResistance;//忧郁抗性
+    public float melancholyResistance;//忧郁抗性
     [Header("混乱设置")]
     public float waitTime;
     public bool isChaos=false;
@@ -34,7 +33,7 @@ public class Character : MonoBehaviour
     public UnityEvent<Character> HealthChange;
     [Header("组件获取")]
     public DotManage dotManage;
-    private DamangShow damageShow;
+    private HurtDisplay damageShow;
     private void Awake()
     {
         dotManage = GetComponent<DotManage>();
@@ -46,7 +45,7 @@ public class Character : MonoBehaviour
     }
     private void OnEnable()
     {
-        damageShow = new DamangShow();
+        damageShow = new HurtDisplay();
         HealthChange?.Invoke(this);
         nowChaosTime = waitTime;
     }
@@ -60,7 +59,7 @@ public class Character : MonoBehaviour
         HealthChange?.Invoke(this);
         characterState?.LogicUpdate();
         ChaosTime();
-        if (dotManage != null)
+        if (dotManage)
         {
             dotManage.burns.DotAchive(this);
         }
@@ -117,12 +116,12 @@ public class Character : MonoBehaviour
             Attributs.strike=> strikeResistance,
             Attributs.spike=> spikeResistance,
             Attributs.fury=> furyResistance,
-            Attributs.gluttony=> GluttonyResistance,
+            Attributs.gluttony=> gluttonyResistance,
             Attributs.jealousy=> jealousyResistance,
             Attributs.lust=> lustResistance,
             Attributs.arrogance=> arroganceResistance,
             Attributs.sloth=> slothResistance,
-            Attributs.melancholy=> MelancholyResistance,
+            Attributs.melancholy=> melancholyResistance,
             Attributs.normal=>1f,
             _ => 1f
         };
