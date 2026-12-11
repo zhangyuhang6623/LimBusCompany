@@ -17,11 +17,9 @@ public class ColiiderManager : MonoBehaviour
     {
         polygonCollider2D.enabled = true;
         colliderChange?.Invoke(polygonCollider2D);
-        Debug.Log("Colider Eable");
     }
     public void ColliderDisable()
     {
         polygonCollider2D.enabled = false;
-        Debug.Log("Colider Disable");
     }
 }

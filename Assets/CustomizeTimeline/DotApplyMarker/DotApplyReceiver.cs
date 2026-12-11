@@ -10,6 +10,5 @@ public class DotApplyReceiver: MonoBehaviour,INotificationReceiver
         if (notification is not DotMarker m ) return;//A is not B C:A是否是B，然后令A为C 
         if(attack==null) return;
         attack.DotApply(m.buffTarget,m.dotKind,m.dotLevel);
-        Debug.Log("yes");
     }
 }

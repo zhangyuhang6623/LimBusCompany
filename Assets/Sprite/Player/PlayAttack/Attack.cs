@@ -5,6 +5,9 @@ using System;
 using System.Collections.Generic;
 using UnityEngine.Serialization;
 using CollisionDetection;
+using UnityEngine.Playables;
+using UnityEngine.Timeline;
+
 [RequireComponent(typeof(Character))]
 public class Attack : MonoBehaviour
 {
@@ -21,7 +24,11 @@ public class Attack : MonoBehaviour
     [Header("组件")] 
     public DotManage dotManage;
     public Character character;
+    public TimeLineManage timeLineManage;
     public PolygonCollider2D polygonCollider2D;
+    [Header("TimeLineAsset")]
+    public TimelineAsset attack1;
+    public TimelineAsset attack2;
     private Dictionary<InputAction, Action<InputAction.CallbackContext>> action = new();
     private List<Character> characters = new(); // [FIX] 初始化列表，修复 NullReferenceException
     private StruckDetection<Character> struckDetection;
@@ -29,6 +36,7 @@ public class Attack : MonoBehaviour
     {
         character = GetComponent<Character>();
         dotManage = GetComponent<DotManage>();
+        timeLineManage = GetComponent<TimeLineManage>();
     }
     private void OnEnable()
     {

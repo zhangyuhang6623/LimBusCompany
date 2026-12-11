@@ -13,17 +13,20 @@ namespace AttackState
         attack1,
         attack2,
         attack3,
-    } 
-    public interface ISkill
-    {
-        void Enter(Attack attack);
-        void Stay();
-        void Exit();
     }
+
+    public abstract class ISkill
+    {
+        protected Attack nowAttack;
+        public abstract void Enter(Attack attack);
+        public abstract void Stay();
+        public abstract void Exit();
+    }
+
     public class AttackFSM
     {
         private AttackEnum nowAttack;
-        public readonly Dictionary<AttackEnum, ISkill> attackTransform = new ();
+        private readonly Dictionary<AttackEnum, ISkill> attackTransform = new ();
         public AttackFSM()
         {
             nowAttack = AttackEnum.Null;
@@ -34,7 +37,7 @@ namespace AttackState
         public void AttackChange(AttackEnum attackEnum,Attack attacker)
         {
             if (nowAttack == attackEnum) return;
-            if (!(nowAttack == AttackEnum.Null))
+            if (nowAttack != AttackEnum.Null)
             {
                 if (attackTransform.TryGetValue(nowAttack, out var attac))
                 {
@@ -49,7 +52,7 @@ namespace AttackState
         }
         public void AttackStay()
         {
-            if (!(nowAttack == AttackEnum.Null))
+            if (nowAttack != AttackEnum.Null)
             {
                 if (attackTransform.TryGetValue(nowAttack, out var attac))
                 {

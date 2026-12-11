@@ -5,17 +5,17 @@ using UnityEngine;
 
 public class Attack3 : ISkill
 {
-    public void Enter(Attack attack)
+    public override void Enter(Attack attack)
     {
         
     }
 
-    public void Exit()
+    public override void Exit()
     {
         
     }
 
-    public void Stay()
+    public override void Stay()
     {
         
     }

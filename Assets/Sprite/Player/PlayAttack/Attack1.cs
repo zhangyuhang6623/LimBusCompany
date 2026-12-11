@@ -5,16 +5,16 @@ using AttackState;
 
 public class Attack1 : ISkill
 {
-    private Attack nowAttack;
-    public void Enter(Attack attack)
+    public override void Enter(Attack attack)
     {
         nowAttack= attack;
+        nowAttack.timeLineManage.TimeLineChange(attack.attack1);
     }
-    public  void Stay()
+    public override void Stay()
     {
         
     }
-    public void Exit()
+    public override void Exit()
     {
         
     }
